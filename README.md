@@ -1,8 +1,8 @@
 # Smart-Speaker
 SonicSync – An Android Bluetooth audio controller built with Kotlin and Jetpack Compose, designed to provide a modern and seamless audio control experience.
-# SonicSync – Bluetooth Audio Controller
+# Smart Speaker – Bluetooth Audio Controller
 
-SonicSync is an Android application designed to provide a modern and convenient Bluetooth audio control experience.
+Samrt Speaker is an Android application designed to provide a modern and convenient Bluetooth audio control experience.
 
 ## 🚀 Features
 
