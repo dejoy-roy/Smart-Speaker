@@ -62,7 +62,7 @@ This project is currently MIT licensed. Please check back for future updates.
 
 **Your Name**
 
-GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+GitHub: [dejoy-roy](https://github.com/dejoy-roy)
 
 ---
 
