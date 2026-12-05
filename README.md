@@ -56,7 +56,7 @@ Contributions, suggestions, and bug reports are welcome!
 
 ## 📄 License
 
-This project is currently not licensed. Please check back for future updates.
+This project is currently MIT licensed. Please check back for future updates.
 
 ## 👨‍💻 Developer
 
