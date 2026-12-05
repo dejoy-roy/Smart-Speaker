@@ -28,7 +28,7 @@ Screenshots will be added soon.
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/SonicSync-Bluetooth-Audio-Controller.git
+   git clone https://github.com/dejoy-roy/Smart-Speaker
    ```
 
 2. Open the project in Android Studio.
