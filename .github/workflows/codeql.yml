@@ -49,6 +49,7 @@ jobs:
           GRADLEW_PATH=$(find . -name "gradlew" | head -n 1)
           PROJECT_DIR=$(dirname "$GRADLEW_PATH")
           cd "$PROJECT_DIR"
+          touch .env.example .env
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
