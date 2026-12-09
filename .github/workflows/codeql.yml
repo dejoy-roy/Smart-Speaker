@@ -1,4 +1,4 @@
-name: Kotlin & Jetpack Android CI
+name: "CodeQL & Jetpack APK Build"
 
 on:
   push:
@@ -8,9 +8,21 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    name: Build Jetpack APK
+  analyze:
+    name: Analyze & Build (${{ matrix.language }})
     runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: java-kotlin
+            build-mode: manual
 
     steps:
       - name: Checkout repository
@@ -25,7 +37,13 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      - name: Build Android Project
         shell: bash
         run: |
           GRADLEW_PATH=$(find . -name "gradlew" | head -n 1)
@@ -36,7 +54,12 @@ jobs:
           PROJECT_DIR=$(dirname "$GRADLEW_PATH")
           cd "$PROJECT_DIR"
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{matrix.language}}"
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
