@@ -1,69 +1,76 @@
-# Smart-Speaker
-SonicSync – An Android Bluetooth audio controller built with Kotlin and Jetpack Compose, designed to provide a modern and seamless audio control experience.
-# Smart Speaker – Bluetooth Audio Controller
+# SonicSync — Bluetooth Audio Controller
 
-Samrt Speaker is an Android application designed to provide a modern and convenient Bluetooth audio control experience.
+SonicSync is an Android app for managing Bluetooth audio and tuning the listening experience. The project is written in Kotlin and uses Jetpack Compose.
 
-## 🚀 Features
+## Current project structure
 
-- Modern Android user interface
-- Built with Kotlin
-- Jetpack Compose UI
-- Bluetooth audio control functionality
-- Simple and user-friendly design
+- `app/` — Android application source and resources
+- `app/src/main/java/com/example/audio/` — audio and Bluetooth-related logic
+- `app/src/main/java/com/example/ui/` — Compose UI, screens, and view models
+- `gradle/` — Gradle wrapper configuration
 
-## 🛠️ Tech Stack
+## Features represented in the source
 
-- **Language:** Kotlin
-- **UI Framework:** Jetpack Compose
-- **Platform:** Android
-- **Build System:** Gradle
+- Bluetooth audio device monitoring
+- Audio controls and equalizer interface
+- Audio visualisation and sound effects components
+- Bengali and English UI strings
+- Optional Firebase authentication, Firestore, and Analytics integration
 
-## 📸 Screenshots
+> **Note:** Features can depend on Android version, device hardware, permissions, and manufacturer audio support. Test on a physical Android device before describing every feature as fully supported.
 
-Screenshots will be added soon.
+## Requirements
 
-## 📦 Installation
+- Android Studio (a current stable version)
+- JDK compatible with the Android Gradle Plugin configured by this project
+- Android SDK required by the project (compile SDK 36)
+- An Android device or emulator; Bluetooth/audio functionality is best tested on a physical device
 
-1. Clone this repository:
+## Open and run
 
-   ```bash
-   git clone https://github.com/dejoy-roy/Smart-Speaker
-   ```
+1. Clone this repository.
+2. Open the project folder in Android Studio.
+3. Allow Gradle sync to finish and install any requested Android SDK components.
+4. If using Firebase, create your own Firebase project and register the Android application using the application ID in `app/build.gradle.kts`.
+5. Download your own `google-services.json` from Firebase and place it in `app/`.
+6. Configure any required local secrets in `.env` based on `.env.example`. Never commit real API keys or credentials.
+7. Run the `app` configuration on a device or emulator and grant the permissions requested by Android.
 
-2. Open the project in Android Studio.
-3. Allow Gradle to sync.
-4. Connect an Android device or start an emulator.
-5. Run the application.
+## Firebase setup
 
-## 🔧 Requirements
+The original Firebase configuration files have intentionally not been included in this public-ready archive. Each developer should use their own Firebase project configuration.
 
-- Android Studio
-- Android SDK
-- Kotlin support
-- Gradle
+If you do not need Firebase, review the Firebase plugins, dependencies, and Firebase initialization/authentication code before building without it.
 
-## 🗺️ Roadmap
+## Permissions
 
-- [ ] Improve Bluetooth device management
-- [ ] Enhance audio controls
-- [ ] Improve UI and user experience
-- [ ] Add more features in future updates
+Depending on Android version and features used, the app may request Bluetooth connection, audio recording, notification, foreground-service, and network permissions. Review the Android permission prompts and grant only those needed for the feature being tested.
 
-## 🤝 Contributing
+## Security
 
-Contributions, suggestions, and bug reports are welcome!
+- Do not commit `.env`, API keys, signing keys, keystores, passwords, or private service-account files.
+- Keep Firebase Security Rules appropriately restricted. Do not rely on hiding the client configuration file as a security control.
+- Restrict Google API keys to the required APIs and Android app identity where applicable.
+- If a credential was accidentally made public, rotate or revoke it.
 
-## 📄 License
+## Build
 
-This project is currently MIT licensed. Please check back for future updates.
+Use Android Studio's Gradle sync and Build menu. You can also build from a terminal with the Gradle wrapper:
 
-## 👨‍💻 Developer
+```bash
+# Windows PowerShell
+.\gradlew.bat assembleDebug
 
-**Your Name**
+# macOS / Linux
+./gradlew assembleDebug
+```
 
-GitHub: [dejoy-roy](https://github.com/dejoy-roy)
+The generated debug APK is normally under `app/build/outputs/apk/debug/`.
 
----
+## Contributing
 
-⭐ If you find this project interesting, consider giving it a star!
+Issues and pull requests are welcome. Please describe the device model, Android version, and steps to reproduce when reporting a bug.
+
+## License
+
+No license has been added yet. Until the project owner chooses a license, others do not automatically receive permission to reuse, modify, or distribute the code.
