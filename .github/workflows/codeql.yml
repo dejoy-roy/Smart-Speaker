@@ -1,4 +1,4 @@
-name: Android APK Build
+name: Kotlin & Jetpack Android CI
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: Build Debug APK
+    name: Build Jetpack APK
     runs-on: ubuntu-latest
 
     steps:
@@ -25,12 +25,12 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Android APK
+      - name: Build Debug APK
         shell: bash
         run: |
           GRADLEW_PATH=$(find . -name "gradlew" | head -n 1)
           if [ -z "$GRADLEW_PATH" ]; then
-            echo "Error: gradlew not found!"
+            echo "Error: gradlew file not found!"
             exit 1
           fi
           PROJECT_DIR=$(dirname "$GRADLEW_PATH")
@@ -38,8 +38,8 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug-apk
+          name: SmartSpeaker-Jetpack-APK
           path: "**/app/build/outputs/apk/debug/app-debug.apk"
