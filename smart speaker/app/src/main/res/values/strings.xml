@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Speaker</string>
+    <string name="hero_speaker_desc">Bluetooth wireless speaker studio illustration</string>
+    <string name="bluetooth_permission_rationale">Allow Bluetooth Nearby Devices access to view your connected speaker name, connection status, and battery level.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Smart Speaker",
+  "description": "Smart Bluetooth Speaker Controller & Equalizer with master volume, loudness booster, 5-band EQ, bass boost, media playback controls, stereo tester, and 165Hz speaker cleaner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
